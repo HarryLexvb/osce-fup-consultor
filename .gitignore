@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Local configuration and data
+.env
+.env.*
+!.env.example
+db.sqlite3*
+/media/
+/staticfiles/
+*.log
+
+# Spreadsheets and CSV files usually hold real supplier data
+*.xlsx
+*.xls
+*.csv
+
+# .vscode/ is deliberately not ignored: a planted task must show up in git status
+.idea/
+.DS_Store
+Thumbs.db

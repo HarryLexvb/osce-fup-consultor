@@ -1,0 +1,61 @@
+[project]
+name = "osce-fup-consultor"
+version = "2.0.0"
+description = "Local Django tool that looks up supplier records by RUC and exports them"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "Django>=5.2.19,<5.3",
+    "defusedxml>=0.7.1",
+    "gunicorn>=27.0.1",
+    "httpx>=0.28,<1",
+    "openpyxl>=3.1.5,<4",
+    "python-dotenv>=1.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=5.2,<5.3",
+    "mypy>=1.14",
+    "pip-audit>=2.9",
+    "pytest>=9.0.3",
+    "pytest-cov>=6",
+    "pytest-django>=4.11",
+    "pytest-httpx>=0.35",
+    "ruff>=0.9",
+    "types-openpyxl>=3.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "osce_fup_portal.test_settings"
+testpaths = ["fup_consult/tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["fup_consult", "osce_fup_portal", "manage.py"]
+exclude = ["migrations", "tests"]
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+plugins = ["mypy_django_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "osce_fup_portal.test_settings"
+
+[tool.coverage.run]
+source = ["fup_consult", "osce_fup_portal"]
+omit = ["*/tests/*", "*/migrations/*"]

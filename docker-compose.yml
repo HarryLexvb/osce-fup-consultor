@@ -1,0 +1,40 @@
+# Requests reach the container from the Docker network, not from 127.0.0.1,
+# so a staff account is required: docker compose run --rm web python manage.py createsuperuser
+x-app: &app
+  build: .
+  image: osce-fup-consultor:local
+  env_file: .env
+  environment:
+    DJANGO_DB_PATH: /app/data/db.sqlite3
+    DJANGO_MEDIA_ROOT: /app/data/media
+    OSCE_ALLOW_LOOPBACK: "False"
+  volumes:
+    - data:/app/data
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+services:
+  migrate:
+    <<: *app
+    command: python manage.py migrate --noinput
+  web:
+    <<: *app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  worker:
+    <<: *app
+    restart: unless-stopped
+    command: python manage.py run_batches
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  data:
