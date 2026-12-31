@@ -68,10 +68,10 @@ The following screenshots were captured locally using a fake provider.
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://github.com/user-attachments/assets/dbd043be-5e58-4e27-b904-ee977d5bcd9a" width="100%" alt="Supplier search form">
+      <img src="https://github.com/user-attachments/assets/fdfb52b8-bda2-4736-ac5f-519c50f5082e" width="100%" alt="Supplier search form">
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://github.com/user-attachments/assets/788e6de8-f37c-47d2-a73f-a25a35b2c825" width="100%" alt="Supplier record with synthetic data">
+      <img src="https://github.com/user-attachments/assets/cec1bd22-da8d-440d-a24e-7de461aaae2b" width="100%" alt="Supplier record with synthetic data">
     </td>
   </tr>
 </table>
@@ -85,10 +85,10 @@ The following screenshots were captured locally using a fake provider.
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://github.com/user-attachments/assets/78b2a2b3-c69e-45ef-ad0c-2e456e2503e1" width="100%" alt="Completed batch with synthetic data">
+      <img src="https://github.com/user-attachments/assets/a0fea769-1e51-4a55-8ee3-bfab45111292" width="100%" alt="Completed batch with synthetic data">
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://github.com/user-attachments/assets/46ea5cff-c91f-4da8-bde8-8a5c42a9a892" width="100%" alt="Batch processing history">
+      <img src="https://github.com/user-attachments/assets/a2d2bd1f-341f-4a97-ba38-47eb3e979d0c" width="100%" alt="Batch processing history">
     </td>
   </tr>
 </table>
